@@ -2767,8 +2767,8 @@ pub mod vals {
         MUL15 = 0x0d,
         #[doc = "PLL input clock x 16."]
         MUL16 = 0x0e,
-        #[doc = "PLL input clock x 6.5."]
-        MUL6_5 = 0x0f,
+        #[doc = "PLL input clock x 20."]
+        MUL20 = 0x0f,
     }
     impl PllxMul {
         #[inline(always)]

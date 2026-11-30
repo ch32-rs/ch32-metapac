@@ -3356,6 +3356,12 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 remap: Some(1),
                 af: None,
             },
+            PeripheralPin {
+                pin: "PC7",
+                signal: "MCK",
+                remap: Some(1),
+                af: None,
+            },
         ],
         dma_channels: &[
             PeripheralDmaChannel {

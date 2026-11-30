@@ -1878,6 +1878,11 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 14,
                 },
                 EnumVariant {
+                    name: "MUL20",
+                    description: Some("PLL input clock x 20."),
+                    value: 15,
+                },
+                EnumVariant {
                     name: "MUL2_5",
                     description: Some("PLL input clock x 2.5."),
                     value: 0,
@@ -1896,11 +1901,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "MUL6",
                     description: Some("PLL input clock x 6."),
                     value: 4,
-                },
-                EnumVariant {
-                    name: "MUL6_5",
-                    description: Some("PLL input clock x 6.5."),
-                    value: 15,
                 },
                 EnumVariant {
                     name: "MUL7",
