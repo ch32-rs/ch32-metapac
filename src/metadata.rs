@@ -314,6 +314,7 @@ pub const ALL_CHIPS: &[&str] = &[
     "CH32V003x4x6",
     "CH32V004x6x1",
     "CH32V005x6x6",
+    "CH32V006F4U6",
     "CH32V006x8x6",
     "CH32V007x8x6",
     "CH32V103C6T6",
