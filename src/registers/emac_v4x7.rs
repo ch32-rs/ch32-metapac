@@ -3117,7 +3117,7 @@ pub(crate) static REGISTERS: IR = IR {
                     ),
                     bit_offset: BitOffset::Regular(
                         RegularBitOffset {
-                            offset: 31,
+                            offset: 3,
                         },
                     ),
                     bit_size: 1,

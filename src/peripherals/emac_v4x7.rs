@@ -2563,13 +2563,13 @@ pub mod regs {
         #[must_use]
         #[inline(always)]
         pub const fn mcf(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
+            let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
         #[doc = "MMC counter freeze."]
         #[inline(always)]
         pub const fn set_mcf(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
     }
     impl Default for Mmccr {

@@ -1174,6 +1174,42 @@ pub mod regs {
         pub const fn set_dlc(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
         }
+        #[doc = "Bit rate switch bit of the received frame."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn brs(&self) -> bool {
+            let val = (self.0 >> 4usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Bit rate switch bit of the received frame."]
+        #[inline(always)]
+        pub const fn set_brs(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+        }
+        #[doc = "Error state indicator bit of the received frame."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn esi(&self) -> bool {
+            let val = (self.0 >> 5usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Error state indicator bit of the received frame."]
+        #[inline(always)]
+        pub const fn set_esi(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+        }
+        #[doc = "RES bit of the received frame."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn res(&self) -> bool {
+            let val = (self.0 >> 6usize) & 0x01;
+            val != 0
+        }
+        #[doc = "RES bit of the received frame."]
+        #[inline(always)]
+        pub const fn set_res(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+        }
         #[doc = "Filter match index."]
         #[must_use]
         #[inline(always)]
@@ -1209,6 +1245,9 @@ pub mod regs {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Rxmdtr")
                 .field("dlc", &self.dlc())
+                .field("brs", &self.brs())
+                .field("esi", &self.esi())
+                .field("res", &self.res())
                 .field("fmi", &self.fmi())
                 .field("time", &self.time())
                 .finish()

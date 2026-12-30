@@ -2379,6 +2379,18 @@ pub mod regs {
         pub const fn set_wwdgrstf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
+        #[doc = "Low-power reset flag. Cleared by RMVF. Available when the fifth digit from the end of the lot number is greater than zero."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn lpwrrstf(&self) -> bool {
+            let val = (self.0 >> 31usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Low-power reset flag. Cleared by RMVF. Available when the fifth digit from the end of the lot number is greater than zero."]
+        #[inline(always)]
+        pub const fn set_lpwrrstf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
+        }
     }
     impl Default for Rstsckr {
         #[inline(always)]
@@ -2397,6 +2409,7 @@ pub mod regs {
                 .field("sftrstf", &self.sftrstf())
                 .field("iwdgrstf", &self.iwdgrstf())
                 .field("wwdgrstf", &self.wwdgrstf())
+                .field("lpwrrstf", &self.lpwrrstf())
                 .finish()
         }
     }

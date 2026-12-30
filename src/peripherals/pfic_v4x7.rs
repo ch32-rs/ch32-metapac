@@ -59,7 +59,7 @@ impl Pfic {
     pub const fn ipr4(self) -> crate::common::Reg<regs::Ipr4, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x2cusize) as _) }
     }
-    #[doc = "Interrupt Priority Register."]
+    #[doc = "Interrupt priority threshold register."]
     #[inline(always)]
     pub const fn ithresdr(self) -> crate::common::Reg<regs::Ithresdr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize) as _) }
@@ -199,7 +199,7 @@ impl Pfic {
     pub const fn iactr4(self) -> crate::common::Reg<regs::Iactr4, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x030cusize) as _) }
     }
-    #[doc = "Priority byte for interrupt ID 0..255. Bits 7:4 select priority; bits 3:0 read as zero."]
+    #[doc = "Priority byte for interrupt ID 0..255. Bits 7:5 select priority. Bits 4:0 read as zero. CH32V407RM V1.3 §9.4.5.37 lists bits 7:4."]
     #[inline(always)]
     pub const fn iprior(self, n: usize) -> crate::common::Reg<u8, crate::common::RW> {
         assert!(n < 256usize);
@@ -1827,19 +1827,19 @@ pub mod regs {
                 .finish()
         }
     }
-    #[doc = "Interrupt Priority Register."]
+    #[doc = "Interrupt priority threshold register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ithresdr(pub u32);
     impl Ithresdr {
-        #[doc = "THRESHOLD."]
+        #[doc = "Bits 7:5 set the priority threshold. Bits 4:0 read as zero. Zero disables the threshold. CH32V407RM V1.3 §9.4.5.9 lists bits 7:4."]
         #[must_use]
         #[inline(always)]
         pub const fn threshold(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0xff;
             val as u8
         }
-        #[doc = "THRESHOLD."]
+        #[doc = "Bits 7:5 set the priority threshold. Bits 4:0 read as zero. Zero disables the threshold. CH32V407RM V1.3 §9.4.5.9 lists bits 7:4."]
         #[inline(always)]
         pub const fn set_threshold(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);

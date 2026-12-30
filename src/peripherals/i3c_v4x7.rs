@@ -627,85 +627,14 @@ pub mod regs {
         pub const fn set_ibiack(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "In-band interrupt payload enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ibiden(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "In-band interrupt payload enable."]
-        #[inline(always)]
-        pub const fn set_ibiden(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "Suspend or stop the transfer on a received in-band interrupt."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn susp(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Suspend or stop the transfer on a received in-band interrupt."]
-        #[inline(always)]
-        pub const fn set_susp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "Write to the dynamic address disabled."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dis(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Write to the dynamic address disabled."]
-        #[inline(always)]
-        pub const fn set_dis(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-        }
-    }
-    impl Default for Devr {
-        #[inline(always)]
-        fn default() -> Devr {
-            Devr(0)
-        }
-    }
-    impl core::fmt::Debug for Devr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Devr")
-                .field("da", &self.da())
-                .field("ibiack", &self.ibiack())
-                .field("ibiden", &self.ibiden())
-                .field("susp", &self.susp())
-                .field("dis", &self.dis())
-                .finish()
-        }
-    }
-    #[doc = "Target device characteristics register, with controller-role acknowledge."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Devrx(pub u32);
-    impl Devrx {
-        #[doc = "Assigned 7-bit dynamic address of the target."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn da(&self) -> u8 {
-            let val = (self.0 >> 1usize) & 0x7f;
-            val as u8
-        }
-        #[doc = "Assigned 7-bit dynamic address of the target."]
-        #[inline(always)]
-        pub const fn set_da(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x7f << 1usize)) | (((val as u32) & 0x7f) << 1usize);
-        }
-        #[doc = "Controller-role request acknowledge."]
+        #[doc = "Locks the dynamic address. Controller-role acknowledgement is unverified."]
         #[must_use]
         #[inline(always)]
         pub const fn crack(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "Controller-role request acknowledge."]
+        #[doc = "Locks the dynamic address. Controller-role acknowledgement is unverified."]
         #[inline(always)]
         pub const fn set_crack(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
@@ -734,14 +663,110 @@ pub mod regs {
         pub const fn set_susp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
         }
-        #[doc = "Write to the dynamic address disabled."]
+        #[doc = "Dynamic address write lock (read-only)."]
         #[must_use]
         #[inline(always)]
         pub const fn dis(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "Write to the dynamic address disabled."]
+        #[doc = "Dynamic address write lock (read-only)."]
+        #[inline(always)]
+        pub const fn set_dis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
+        }
+    }
+    impl Default for Devr {
+        #[inline(always)]
+        fn default() -> Devr {
+            Devr(0)
+        }
+    }
+    impl core::fmt::Debug for Devr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Devr")
+                .field("da", &self.da())
+                .field("ibiack", &self.ibiack())
+                .field("crack", &self.crack())
+                .field("ibiden", &self.ibiden())
+                .field("susp", &self.susp())
+                .field("dis", &self.dis())
+                .finish()
+        }
+    }
+    #[doc = "Target device characteristics register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Devrx(pub u32);
+    impl Devrx {
+        #[doc = "Assigned 7-bit dynamic address of the target."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn da(&self) -> u8 {
+            let val = (self.0 >> 1usize) & 0x7f;
+            val as u8
+        }
+        #[doc = "Assigned 7-bit dynamic address of the target."]
+        #[inline(always)]
+        pub const fn set_da(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x7f << 1usize)) | (((val as u32) & 0x7f) << 1usize);
+        }
+        #[doc = "In-band interrupt request acknowledge."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ibiack(&self) -> bool {
+            let val = (self.0 >> 16usize) & 0x01;
+            val != 0
+        }
+        #[doc = "In-band interrupt request acknowledge."]
+        #[inline(always)]
+        pub const fn set_ibiack(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
+        }
+        #[doc = "Locks the dynamic address. Controller-role acknowledgement is unverified."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn crack(&self) -> bool {
+            let val = (self.0 >> 17usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Locks the dynamic address. Controller-role acknowledgement is unverified."]
+        #[inline(always)]
+        pub const fn set_crack(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
+        }
+        #[doc = "In-band interrupt payload enable."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ibiden(&self) -> bool {
+            let val = (self.0 >> 18usize) & 0x01;
+            val != 0
+        }
+        #[doc = "In-band interrupt payload enable."]
+        #[inline(always)]
+        pub const fn set_ibiden(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
+        }
+        #[doc = "Suspend or stop the transfer on a received in-band interrupt."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn susp(&self) -> bool {
+            let val = (self.0 >> 19usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Suspend or stop the transfer on a received in-band interrupt."]
+        #[inline(always)]
+        pub const fn set_susp(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+        }
+        #[doc = "Dynamic address write lock (read-only)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn dis(&self) -> bool {
+            let val = (self.0 >> 31usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Dynamic address write lock (read-only)."]
         #[inline(always)]
         pub const fn set_dis(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -757,6 +782,7 @@ pub mod regs {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Devrx")
                 .field("da", &self.da())
+                .field("ibiack", &self.ibiack())
                 .field("crack", &self.crack())
                 .field("ibiden", &self.ibiden())
                 .field("susp", &self.susp())
@@ -1024,6 +1050,18 @@ pub mod regs {
         pub const fn set_cfnfie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
+        #[doc = "Status FIFO not empty interrupt enable."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn sfneie(&self) -> bool {
+            let val = (self.0 >> 3usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Status FIFO not empty interrupt enable."]
+        #[inline(always)]
+        pub const fn set_sfneie(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        }
         #[doc = "Transmit FIFO not full interrupt enable."]
         #[must_use]
         #[inline(always)]
@@ -1096,6 +1134,42 @@ pub mod regs {
         pub const fn set_ibiie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
+        #[doc = "Interrupt enable for the end of an IBI (target)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ibiendie(&self) -> bool {
+            let val = (self.0 >> 16usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Interrupt enable for the end of an IBI (target)."]
+        #[inline(always)]
+        pub const fn set_ibiendie(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
+        }
+        #[doc = "Controller-role request interrupt enable (controller)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn crie(&self) -> bool {
+            let val = (self.0 >> 17usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Controller-role request interrupt enable (controller)."]
+        #[inline(always)]
+        pub const fn set_crie(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
+        }
+        #[doc = "Controller-role update interrupt enable (target)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn crupdie(&self) -> bool {
+            let val = (self.0 >> 18usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Controller-role update interrupt enable (target)."]
+        #[inline(always)]
+        pub const fn set_crupdie(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
+        }
         #[doc = "Hot-join request interrupt enable."]
         #[must_use]
         #[inline(always)]
@@ -1119,12 +1193,16 @@ pub mod regs {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Intenr")
                 .field("cfnfie", &self.cfnfie())
+                .field("sfneie", &self.sfneie())
                 .field("txfnfie", &self.txfnfie())
                 .field("rxfneie", &self.rxfneie())
                 .field("fcie", &self.fcie())
                 .field("rxtgtendie", &self.rxtgtendie())
                 .field("errie", &self.errie())
                 .field("ibiie", &self.ibiie())
+                .field("ibiendie", &self.ibiendie())
+                .field("crie", &self.crie())
+                .field("crupdie", &self.crupdie())
                 .field("hjie", &self.hjie())
                 .finish()
         }

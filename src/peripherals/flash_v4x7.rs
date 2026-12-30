@@ -497,6 +497,30 @@ pub mod regs {
         pub const fn set_ram_code_mod(&mut self, val: super::vals::RamCodeMode) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
         }
+        #[doc = "User data byte 0 loaded from the option bytes."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn data0(&self) -> u8 {
+            let val = (self.0 >> 10usize) & 0xff;
+            val as u8
+        }
+        #[doc = "User data byte 0 loaded from the option bytes."]
+        #[inline(always)]
+        pub const fn set_data0(&mut self, val: u8) {
+            self.0 = (self.0 & !(0xff << 10usize)) | (((val as u32) & 0xff) << 10usize);
+        }
+        #[doc = "User data byte 1 loaded from the option bytes."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn data1(&self) -> u8 {
+            let val = (self.0 >> 18usize) & 0xff;
+            val as u8
+        }
+        #[doc = "User data byte 1 loaded from the option bytes."]
+        #[inline(always)]
+        pub const fn set_data1(&mut self, val: u8) {
+            self.0 = (self.0 & !(0xff << 18usize)) | (((val as u32) & 0xff) << 18usize);
+        }
     }
     impl Default for Obr {
         #[inline(always)]
@@ -513,6 +537,8 @@ pub mod regs {
                 .field("stop_rst", &self.stop_rst())
                 .field("standy_rst", &self.standy_rst())
                 .field("ram_code_mod", &self.ram_code_mod())
+                .field("data0", &self.data0())
+                .field("data1", &self.data1())
                 .finish()
         }
     }

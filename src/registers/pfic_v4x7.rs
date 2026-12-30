@@ -147,7 +147,7 @@ pub(crate) static REGISTERS: IR = IR {
                 BlockItem {
                     name: "ithresdr",
                     description: Some(
-                        "Interrupt Priority Register.",
+                        "Interrupt priority threshold register.",
                     ),
                     array: None,
                     byte_offset: 0x40,
@@ -623,7 +623,7 @@ pub(crate) static REGISTERS: IR = IR {
                 BlockItem {
                     name: "iprior",
                     description: Some(
-                        "Priority byte for interrupt ID 0..255. Bits 7:4 select priority; bits 3:0 read as zero.",
+                        "Priority byte for interrupt ID 0..255. Bits 7:5 select priority. Bits 4:0 read as zero. CH32V407RM V1.3 §9.4.5.37 lists bits 7:4.",
                     ),
                     array: Some(
                         Array::Regular(
@@ -2144,14 +2144,14 @@ pub(crate) static REGISTERS: IR = IR {
             name: "Ithresdr",
             extends: None,
             description: Some(
-                "Interrupt Priority Register.",
+                "Interrupt priority threshold register.",
             ),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "threshold",
                     description: Some(
-                        "THRESHOLD.",
+                        "Bits 7:5 set the priority threshold. Bits 4:0 read as zero. Zero disables the threshold. CH32V407RM V1.3 §9.4.5.9 lists bits 7:4.",
                     ),
                     bit_offset: BitOffset::Regular(
                         RegularBitOffset {

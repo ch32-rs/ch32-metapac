@@ -231,7 +231,7 @@ pub(crate) static REGISTERS: IR = IR {
                             offset: 0,
                         },
                     ),
-                    bit_size: 16,
+                    bit_size: 17,
                     array: None,
                     enumm: None,
                 },
@@ -429,7 +429,7 @@ pub(crate) static REGISTERS: IR = IR {
                             offset: 0,
                         },
                     ),
-                    bit_size: 4,
+                    bit_size: 16,
                     array: None,
                     enumm: None,
                 },
@@ -576,6 +576,20 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "state",
+                    description: Some(
+                        "Transmit state (0 = idle, 1 = data, 2 = reset code, 3 = reserved).",
+                    ),
+                    bit_offset: BitOffset::Regular(
+                        RegularBitOffset {
+                            offset: 6,
+                        },
+                    ),
+                    bit_size: 2,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "bit_cnt",
                     description: Some(
                         "Send bit counter.",
@@ -592,14 +606,14 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "byte_cnt",
                     description: Some(
-                        "Send byte counters.",
+                        "Transmitted byte count.",
                     ),
                     bit_offset: BitOffset::Regular(
                         RegularBitOffset {
-                            offset: 11,
+                            offset: 16,
                         },
                     ),
-                    bit_size: 5,
+                    bit_size: 16,
                     array: None,
                     enumm: None,
                 },

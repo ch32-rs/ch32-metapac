@@ -159,7 +159,7 @@ impl Pfic {
     pub const fn iactr3(self) -> crate::common::Reg<regs::Iactr3, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0308usize) as _) }
     }
-    #[doc = "Interrupt priority byte. Bits 7:4 select the priority."]
+    #[doc = "Interrupt priority byte. CH32V205RM V1.2 §9.5.2.29 specifies bits 7:6. Hardware verification pending."]
     #[inline(always)]
     pub const fn iprior(self, n: usize) -> crate::common::Reg<u8, crate::common::RW> {
         assert!(n < 256usize);
@@ -1128,14 +1128,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ithresdr(pub u32);
     impl Ithresdr {
-        #[doc = "THRESHOLD."]
+        #[doc = "Priority threshold. CH32V205RM V1.2 §9.5.2.7 specifies bits 7:6. Hardware verification pending."]
         #[must_use]
         #[inline(always)]
         pub const fn threshold(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0xff;
             val as u8
         }
-        #[doc = "THRESHOLD."]
+        #[doc = "Priority threshold. CH32V205RM V1.2 §9.5.2.7 specifies bits 7:6. Hardware verification pending."]
         #[inline(always)]
         pub const fn set_threshold(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);

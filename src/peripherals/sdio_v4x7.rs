@@ -85,7 +85,7 @@ impl Sdio {
     pub const fn mask(self) -> crate::common::Reg<regs::Mask, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x3cusize) as _) }
     }
-    #[doc = "Bits 23:0 = FIFOCOUNT: Remaining number of words to be written to or read from the FIFO."]
+    #[doc = "32-bit FIFO word count."]
     #[inline(always)]
     pub const fn fifocnt(self) -> crate::common::Reg<regs::Fifocnt, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize) as _) }
@@ -476,25 +476,25 @@ pub mod regs {
         #[doc = "Read wait start."]
         #[must_use]
         #[inline(always)]
-        pub const fn pwstart(&self) -> bool {
+        pub const fn rwstart(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
         #[doc = "Read wait start."]
         #[inline(always)]
-        pub const fn set_pwstart(&mut self, val: bool) {
+        pub const fn set_rwstart(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
         #[doc = "Read wait stop."]
         #[must_use]
         #[inline(always)]
-        pub const fn pwstop(&self) -> bool {
+        pub const fn rwstop(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
         #[doc = "Read wait stop."]
         #[inline(always)]
-        pub const fn set_pwstop(&mut self, val: bool) {
+        pub const fn set_rwstop(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
         #[doc = "Read wait mode."]
@@ -536,8 +536,8 @@ pub mod regs {
                 .field("dtmode", &self.dtmode())
                 .field("dmaen", &self.dmaen())
                 .field("dblocksize", &self.dblocksize())
-                .field("pwstart", &self.pwstart())
-                .field("pwstop", &self.pwstop())
+                .field("rwstart", &self.rwstart())
+                .field("rwstop", &self.rwstop())
                 .field("rwmod", &self.rwmod())
                 .field("sdioen", &self.sdioen())
                 .finish()
@@ -719,7 +719,7 @@ pub mod regs {
                 .finish()
         }
     }
-    #[doc = "Bits 23:0 = FIFOCOUNT: Remaining number of words to be written to or read from the FIFO."]
+    #[doc = "32-bit FIFO word count."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fifocnt(pub u32);
@@ -727,13 +727,13 @@ pub mod regs {
         #[doc = "Remaining number of words to be written to or read from the FIFO."]
         #[must_use]
         #[inline(always)]
-        pub const fn fif0count(&self) -> u32 {
+        pub const fn fifocount(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
         #[doc = "Remaining number of words to be written to or read from the FIFO."]
         #[inline(always)]
-        pub const fn set_fif0count(&mut self, val: u32) {
+        pub const fn set_fifocount(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
         }
     }
@@ -746,7 +746,7 @@ pub mod regs {
     impl core::fmt::Debug for Fifocnt {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Fifocnt")
-                .field("fif0count", &self.fif0count())
+                .field("fifocount", &self.fifocount())
                 .finish()
         }
     }
@@ -1065,13 +1065,13 @@ pub mod regs {
         #[doc = "Data block end interrupt enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbackendie(&self) -> bool {
+        pub const fn dbckendie(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
         #[doc = "Data block end interrupt enable."]
         #[inline(always)]
-        pub const fn set_dbackendie(&mut self, val: bool) {
+        pub const fn set_dbckendie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "Command acting interrupt enable."]
@@ -1221,13 +1221,13 @@ pub mod regs {
         #[doc = "CE-ATA command completion signal received interrupt enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn ceatendie(&self) -> bool {
+        pub const fn ceataendie(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
         #[doc = "CE-ATA command completion signal received interrupt enable."]
         #[inline(always)]
-        pub const fn set_ceatendie(&mut self, val: bool) {
+        pub const fn set_ceataendie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
     }
@@ -1250,7 +1250,7 @@ pub mod regs {
                 .field("cmdsentie", &self.cmdsentie())
                 .field("dataendie", &self.dataendie())
                 .field("stbiterrie", &self.stbiterrie())
-                .field("dbackendie", &self.dbackendie())
+                .field("dbckendie", &self.dbckendie())
                 .field("cmdactie", &self.cmdactie())
                 .field("txactie", &self.txactie())
                 .field("rxactie", &self.rxactie())
@@ -1263,7 +1263,7 @@ pub mod regs {
                 .field("txdavlie", &self.txdavlie())
                 .field("rxdavlie", &self.rxdavlie())
                 .field("sdioitie", &self.sdioitie())
-                .field("ceatendie", &self.ceatendie())
+                .field("ceataendie", &self.ceataendie())
                 .finish()
         }
     }

@@ -564,6 +564,18 @@ pub mod regs {
         pub const fn set_fuie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
+        #[doc = "Disable DMA, reload the fetch address from CFBADD and clear the FIFO. Available when the fifth digit from the end of the lot number is greater than zero."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn dma_disable(&self) -> bool {
+            let val = (self.0 >> 2usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Disable DMA, reload the fetch address from CFBADD and clear the FIFO. Available when the fifth digit from the end of the lot number is greater than zero."]
+        #[inline(always)]
+        pub const fn set_dma_disable(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        }
         #[doc = "Register Reload interrupt enable."]
         #[must_use]
         #[inline(always)]
@@ -588,6 +600,7 @@ pub mod regs {
             f.debug_struct("Ier")
                 .field("lie", &self.lie())
                 .field("fuie", &self.fuie())
+                .field("dma_disable", &self.dma_disable())
                 .field("rrie", &self.rrie())
                 .finish()
         }

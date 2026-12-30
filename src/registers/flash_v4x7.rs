@@ -592,6 +592,34 @@ pub(crate) static REGISTERS: IR = IR {
                         "RamCodeMode",
                     ),
                 },
+                Field {
+                    name: "data0",
+                    description: Some(
+                        "User data byte 0 loaded from the option bytes.",
+                    ),
+                    bit_offset: BitOffset::Regular(
+                        RegularBitOffset {
+                            offset: 10,
+                        },
+                    ),
+                    bit_size: 8,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "data1",
+                    description: Some(
+                        "User data byte 1 loaded from the option bytes.",
+                    ),
+                    bit_offset: BitOffset::Regular(
+                        RegularBitOffset {
+                            offset: 18,
+                        },
+                    ),
+                    bit_size: 8,
+                    array: None,
+                    enumm: None,
+                },
             ],
         },
         FieldSet {

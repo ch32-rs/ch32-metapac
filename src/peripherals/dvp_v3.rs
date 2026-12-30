@@ -372,13 +372,13 @@ pub mod regs {
         #[must_use]
         #[inline(always)]
         pub const fn dma_buf0(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0x0001_ffff;
+            let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
         #[doc = "DMA receive address 0."]
         #[inline(always)]
         pub const fn set_dma_buf0(&mut self, val: u32) {
-            self.0 = (self.0 & !(0x0001_ffff << 0usize)) | (((val as u32) & 0x0001_ffff) << 0usize);
+            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
         }
     }
     impl Default for DmaBuf0 {
@@ -403,13 +403,13 @@ pub mod regs {
         #[must_use]
         #[inline(always)]
         pub const fn dma_buf1(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0x0001_ffff;
+            let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
         #[doc = "DMA receive address 1."]
         #[inline(always)]
         pub const fn set_dma_buf1(&mut self, val: u32) {
-            self.0 = (self.0 & !(0x0001_ffff << 0usize)) | (((val as u32) & 0x0001_ffff) << 0usize);
+            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
         }
     }
     impl Default for DmaBuf1 {

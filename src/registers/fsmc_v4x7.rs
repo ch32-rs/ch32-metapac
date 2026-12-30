@@ -303,6 +303,14 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "busturn",
+                    description: Some("Bus turnaround phase duration."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "accmod",
                     description: Some("Access mode."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),

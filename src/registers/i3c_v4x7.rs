@@ -877,75 +877,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ibiden",
-                    description: Some(
-                        "In-band interrupt payload enable.",
-                    ),
-                    bit_offset: BitOffset::Regular(
-                        RegularBitOffset {
-                            offset: 18,
-                        },
-                    ),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "susp",
-                    description: Some(
-                        "Suspend or stop the transfer on a received in-band interrupt.",
-                    ),
-                    bit_offset: BitOffset::Regular(
-                        RegularBitOffset {
-                            offset: 19,
-                        },
-                    ),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "dis",
-                    description: Some(
-                        "Write to the dynamic address disabled.",
-                    ),
-                    bit_offset: BitOffset::Regular(
-                        RegularBitOffset {
-                            offset: 31,
-                        },
-                    ),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Devrx",
-            extends: None,
-            description: Some(
-                "Target device characteristics register, with controller-role acknowledge.",
-            ),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "da",
-                    description: Some(
-                        "Assigned 7-bit dynamic address of the target.",
-                    ),
-                    bit_offset: BitOffset::Regular(
-                        RegularBitOffset {
-                            offset: 1,
-                        },
-                    ),
-                    bit_size: 7,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "crack",
                     description: Some(
-                        "Controller-role request acknowledge.",
+                        "Locks the dynamic address. Controller-role acknowledgement is unverified.",
                     ),
                     bit_offset: BitOffset::Regular(
                         RegularBitOffset {
@@ -987,7 +921,101 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dis",
                     description: Some(
-                        "Write to the dynamic address disabled.",
+                        "Dynamic address write lock (read-only).",
+                    ),
+                    bit_offset: BitOffset::Regular(
+                        RegularBitOffset {
+                            offset: 31,
+                        },
+                    ),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Devrx",
+            extends: None,
+            description: Some(
+                "Target device characteristics register.",
+            ),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "da",
+                    description: Some(
+                        "Assigned 7-bit dynamic address of the target.",
+                    ),
+                    bit_offset: BitOffset::Regular(
+                        RegularBitOffset {
+                            offset: 1,
+                        },
+                    ),
+                    bit_size: 7,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ibiack",
+                    description: Some(
+                        "In-band interrupt request acknowledge.",
+                    ),
+                    bit_offset: BitOffset::Regular(
+                        RegularBitOffset {
+                            offset: 16,
+                        },
+                    ),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "crack",
+                    description: Some(
+                        "Locks the dynamic address. Controller-role acknowledgement is unverified.",
+                    ),
+                    bit_offset: BitOffset::Regular(
+                        RegularBitOffset {
+                            offset: 17,
+                        },
+                    ),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ibiden",
+                    description: Some(
+                        "In-band interrupt payload enable.",
+                    ),
+                    bit_offset: BitOffset::Regular(
+                        RegularBitOffset {
+                            offset: 18,
+                        },
+                    ),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "susp",
+                    description: Some(
+                        "Suspend or stop the transfer on a received in-band interrupt.",
+                    ),
+                    bit_offset: BitOffset::Regular(
+                        RegularBitOffset {
+                            offset: 19,
+                        },
+                    ),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "dis",
+                    description: Some(
+                        "Dynamic address write lock (read-only).",
                     ),
                     bit_offset: BitOffset::Regular(
                         RegularBitOffset {
@@ -1256,6 +1284,20 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "sfneie",
+                    description: Some(
+                        "Status FIFO not empty interrupt enable.",
+                    ),
+                    bit_offset: BitOffset::Regular(
+                        RegularBitOffset {
+                            offset: 3,
+                        },
+                    ),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "txfnfie",
                     description: Some(
                         "Transmit FIFO not full interrupt enable.",
@@ -1333,6 +1375,48 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(
                         RegularBitOffset {
                             offset: 15,
+                        },
+                    ),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ibiendie",
+                    description: Some(
+                        "Interrupt enable for the end of an IBI (target).",
+                    ),
+                    bit_offset: BitOffset::Regular(
+                        RegularBitOffset {
+                            offset: 16,
+                        },
+                    ),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "crie",
+                    description: Some(
+                        "Controller-role request interrupt enable (controller).",
+                    ),
+                    bit_offset: BitOffset::Regular(
+                        RegularBitOffset {
+                            offset: 17,
+                        },
+                    ),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "crupdie",
+                    description: Some(
+                        "Controller-role update interrupt enable (target).",
+                    ),
+                    bit_offset: BitOffset::Regular(
+                        RegularBitOffset {
+                            offset: 18,
                         },
                     ),
                     bit_size: 1,

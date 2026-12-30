@@ -132,14 +132,14 @@ pub mod regs {
         #[doc = "ARGB base counter."]
         #[must_use]
         #[inline(always)]
-        pub const fn cnt(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
+        pub const fn cnt(&self) -> u32 {
+            let val = (self.0 >> 0usize) & 0x0001_ffff;
+            val as u32
         }
         #[doc = "ARGB base counter."]
         #[inline(always)]
-        pub const fn set_cnt(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        pub const fn set_cnt(&mut self, val: u32) {
+            self.0 = (self.0 & !(0x0001_ffff << 0usize)) | (((val as u32) & 0x0001_ffff) << 0usize);
         }
     }
     impl Default for Cntr {
@@ -340,14 +340,14 @@ pub mod regs {
         #[doc = "ARGB data refresh cycle length in bytes."]
         #[must_use]
         #[inline(always)]
-        pub const fn dat_cyc(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x0f;
-            val as u8
+        pub const fn dat_cyc(&self) -> u16 {
+            let val = (self.0 >> 0usize) & 0xffff;
+            val as u16
         }
         #[doc = "ARGB data refresh cycle length in bytes."]
         #[inline(always)]
-        pub const fn set_dat_cyc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
+        pub const fn set_dat_cyc(&mut self, val: u16) {
+            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
         }
     }
     impl Default for DatCyc {
@@ -500,6 +500,18 @@ pub mod regs {
         pub const fn set_txeif(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
+        #[doc = "Transmit state (0 = idle, 1 = data, 2 = reset code, 3 = reserved)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn state(&self) -> u8 {
+            let val = (self.0 >> 6usize) & 0x03;
+            val as u8
+        }
+        #[doc = "Transmit state (0 = idle, 1 = data, 2 = reset code, 3 = reserved)."]
+        #[inline(always)]
+        pub const fn set_state(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x03 << 6usize)) | (((val as u32) & 0x03) << 6usize);
+        }
         #[doc = "Send bit counter."]
         #[must_use]
         #[inline(always)]
@@ -512,17 +524,17 @@ pub mod regs {
         pub const fn set_bit_cnt(&mut self, val: u8) {
             self.0 = (self.0 & !(0x07 << 8usize)) | (((val as u32) & 0x07) << 8usize);
         }
-        #[doc = "Send byte counters."]
+        #[doc = "Transmitted byte count."]
         #[must_use]
         #[inline(always)]
-        pub const fn byte_cnt(&self) -> u8 {
-            let val = (self.0 >> 11usize) & 0x1f;
-            val as u8
+        pub const fn byte_cnt(&self) -> u16 {
+            let val = (self.0 >> 16usize) & 0xffff;
+            val as u16
         }
-        #[doc = "Send byte counters."]
+        #[doc = "Transmitted byte count."]
         #[inline(always)]
-        pub const fn set_byte_cnt(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 11usize)) | (((val as u32) & 0x1f) << 11usize);
+        pub const fn set_byte_cnt(&mut self, val: u16) {
+            self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
         }
     }
     impl Default for Statr {
@@ -540,6 +552,7 @@ pub mod regs {
                 .field("byteif", &self.byteif())
                 .field("halfif", &self.halfif())
                 .field("txeif", &self.txeif())
+                .field("state", &self.state())
                 .field("bit_cnt", &self.bit_cnt())
                 .field("byte_cnt", &self.byte_cnt())
                 .finish()

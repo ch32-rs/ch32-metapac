@@ -239,7 +239,7 @@ pub(crate) static REGISTERS: IR = IR {
                 BlockItem {
                     name: "fifocnt",
                     description: Some(
-                        "Bits 23:0 = FIFOCOUNT: Remaining number of words to be written to or read from the FIFO.",
+                        "32-bit FIFO word count.",
                     ),
                     array: None,
                     byte_offset: 0x48,
@@ -662,7 +662,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "pwstart",
+                    name: "rwstart",
                     description: Some(
                         "Read wait start.",
                     ),
@@ -676,7 +676,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "pwstop",
+                    name: "rwstop",
                     description: Some(
                         "Read wait stop.",
                     ),
@@ -875,12 +875,12 @@ pub(crate) static REGISTERS: IR = IR {
             name: "Fifocnt",
             extends: None,
             description: Some(
-                "Bits 23:0 = FIFOCOUNT: Remaining number of words to be written to or read from the FIFO.",
+                "32-bit FIFO word count.",
             ),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "fif0count",
+                    name: "fifocount",
                     description: Some(
                         "Remaining number of words to be written to or read from the FIFO.",
                     ),
@@ -1236,7 +1236,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbackendie",
+                    name: "dbckendie",
                     description: Some(
                         "Data block end interrupt enable.",
                     ),
@@ -1418,7 +1418,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ceatendie",
+                    name: "ceataendie",
                     description: Some(
                         "CE-ATA command completion signal received interrupt enable.",
                     ),

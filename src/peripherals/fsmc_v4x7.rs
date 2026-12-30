@@ -398,6 +398,18 @@ pub mod regs {
         pub const fn set_datast(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 8usize)) | (((val as u32) & 0xff) << 8usize);
         }
+        #[doc = "Bus turnaround phase duration."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn busturn(&self) -> u8 {
+            let val = (self.0 >> 16usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "Bus turnaround phase duration."]
+        #[inline(always)]
+        pub const fn set_busturn(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
+        }
         #[doc = "Access mode."]
         #[must_use]
         #[inline(always)]
@@ -423,6 +435,7 @@ pub mod regs {
                 .field("addset", &self.addset())
                 .field("addhld", &self.addhld())
                 .field("datast", &self.datast())
+                .field("busturn", &self.busturn())
                 .field("accmod", &self.accmod())
                 .finish()
         }
