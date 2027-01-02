@@ -139,42 +139,42 @@ impl Can {
     pub const fn fctlr(self) -> crate::common::Reg<regs::Fctlr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0200usize) as _) }
     }
-    #[doc = "CAN filter mode register (banks 0..27)."]
+    #[doc = "CAN filter mode register (bit n is control index k = n; CAN1/CAN2 use FR pair k, CAN3 uses FR pair k - 1)."]
     #[inline(always)]
     pub const fn fmcfgr(self) -> crate::common::Reg<regs::Fmcfgr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0204usize) as _) }
     }
-    #[doc = "CAN filter mode register 1 (banks 28..41)."]
+    #[doc = "CAN filter mode register 1 (bit n is control index k = 28 + n; CAN1/CAN2 use FR pair k, CAN3 uses FR pair k - 1)."]
     #[inline(always)]
     pub const fn fmcfgr1(self) -> crate::common::Reg<regs::Fmcfgr1, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0208usize) as _) }
     }
-    #[doc = "CAN filter scale register (banks 0..27)."]
+    #[doc = "CAN filter scale register (bit n is control index k = n; CAN1/CAN2 use FR pair k, CAN3 uses FR pair k - 1)."]
     #[inline(always)]
     pub const fn fscfgr(self) -> crate::common::Reg<regs::Fscfgr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x020cusize) as _) }
     }
-    #[doc = "CAN filter scale register 1 (banks 28..41)."]
+    #[doc = "CAN filter scale register 1 (bit n is control index k = 28 + n; CAN1/CAN2 use FR pair k, CAN3 uses FR pair k - 1)."]
     #[inline(always)]
     pub const fn fscfgr1(self) -> crate::common::Reg<regs::Fscfgr1, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0210usize) as _) }
     }
-    #[doc = "CAN filter FIFO assignment register (banks 0..27)."]
+    #[doc = "CAN filter FIFO assignment register (bit n is control index k = n; CAN1/CAN2 use FR pair k, CAN3 uses FR pair k - 1)."]
     #[inline(always)]
     pub const fn fafifor(self) -> crate::common::Reg<regs::Fafifor, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0214usize) as _) }
     }
-    #[doc = "CAN filter FIFO assignment register 1 (banks 28..41)."]
+    #[doc = "CAN filter FIFO assignment register 1 (bit n is control index k = 28 + n; CAN1/CAN2 use FR pair k, CAN3 uses FR pair k - 1)."]
     #[inline(always)]
     pub const fn fafifor1(self) -> crate::common::Reg<regs::Fafifor1, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0218usize) as _) }
     }
-    #[doc = "CAN filter activation register (banks 0..27)."]
+    #[doc = "CAN filter activation register (bit n is control index k = n; CAN1/CAN2 use FR pair k, CAN3 uses FR pair k - 1)."]
     #[inline(always)]
     pub const fn fwr(self) -> crate::common::Reg<regs::Fwr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x021cusize) as _) }
     }
-    #[doc = "CAN filter activation register 1 (banks 28..41)."]
+    #[doc = "CAN filter activation register 1 (bit n is control index k = 28 + n; CAN1/CAN2 use FR pair k, CAN3 uses FR pair k - 1)."]
     #[inline(always)]
     pub const fn fwr1(self) -> crate::common::Reg<regs::Fwr1, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0220usize) as _) }
@@ -555,7 +555,7 @@ pub mod regs {
                 .finish()
         }
     }
-    #[doc = "CAN filter FIFO assignment register (banks 0..27)."]
+    #[doc = "CAN filter FIFO assignment register (bit n is control index k = n; CAN1/CAN2 use FR pair k, CAN3 uses FR pair k - 1)."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fafifor(pub u32);
@@ -617,7 +617,7 @@ pub mod regs {
                 .finish()
         }
     }
-    #[doc = "CAN filter FIFO assignment register 1 (banks 28..41)."]
+    #[doc = "CAN filter FIFO assignment register 1 (bit n is control index k = 28 + n; CAN1/CAN2 use FR pair k, CAN3 uses FR pair k - 1)."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fafifor1(pub u32);
@@ -694,14 +694,14 @@ pub mod regs {
         pub const fn set_can2sb(&mut self, val: u8) {
             self.0 = (self.0 & !(0x1f << 8usize)) | (((val as u32) & 0x1f) << 8usize);
         }
-        #[doc = "Start bank of CAN3's filters; 42 means CAN3 takes none."]
+        #[doc = "Start of CAN3's filters. The first CAN3 control index is CAN3SB + 1 and its first FR pair is CAN3SB; 42 disables CAN3's filters."]
         #[must_use]
         #[inline(always)]
         pub const fn can3sb(&self) -> u8 {
             let val = (self.0 >> 16usize) & 0x3f;
             val as u8
         }
-        #[doc = "Start bank of CAN3's filters; 42 means CAN3 takes none."]
+        #[doc = "Start of CAN3's filters. The first CAN3 control index is CAN3SB + 1 and its first FR pair is CAN3SB; 42 disables CAN3's filters."]
         #[inline(always)]
         pub const fn set_can3sb(&mut self, val: u8) {
             self.0 = (self.0 & !(0x3f << 16usize)) | (((val as u32) & 0x3f) << 16usize);
@@ -722,7 +722,7 @@ pub mod regs {
                 .finish()
         }
     }
-    #[doc = "CAN filter mode register (banks 0..27)."]
+    #[doc = "CAN filter mode register (bit n is control index k = n; CAN1/CAN2 use FR pair k, CAN3 uses FR pair k - 1)."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fmcfgr(pub u32);
@@ -784,7 +784,7 @@ pub mod regs {
                 .finish()
         }
     }
-    #[doc = "CAN filter mode register 1 (banks 28..41)."]
+    #[doc = "CAN filter mode register 1 (bit n is control index k = 28 + n; CAN1/CAN2 use FR pair k, CAN3 uses FR pair k - 1)."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fmcfgr1(pub u32);
@@ -898,7 +898,7 @@ pub mod regs {
                 .finish()
         }
     }
-    #[doc = "CAN filter scale register (banks 0..27)."]
+    #[doc = "CAN filter scale register (bit n is control index k = n; CAN1/CAN2 use FR pair k, CAN3 uses FR pair k - 1)."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fscfgr(pub u32);
@@ -960,7 +960,7 @@ pub mod regs {
                 .finish()
         }
     }
-    #[doc = "CAN filter scale register 1 (banks 28..41)."]
+    #[doc = "CAN filter scale register 1 (bit n is control index k = 28 + n; CAN1/CAN2 use FR pair k, CAN3 uses FR pair k - 1)."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fscfgr1(pub u32);
@@ -1008,7 +1008,7 @@ pub mod regs {
                 .finish()
         }
     }
-    #[doc = "CAN filter activation register (banks 0..27)."]
+    #[doc = "CAN filter activation register (bit n is control index k = n; CAN1/CAN2 use FR pair k, CAN3 uses FR pair k - 1)."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fwr(pub u32);
@@ -1070,7 +1070,7 @@ pub mod regs {
                 .finish()
         }
     }
-    #[doc = "CAN filter activation register 1 (banks 28..41)."]
+    #[doc = "CAN filter activation register 1 (bit n is control index k = 28 + n; CAN1/CAN2 use FR pair k, CAN3 uses FR pair k - 1)."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fwr1(pub u32);
