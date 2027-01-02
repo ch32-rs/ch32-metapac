@@ -120,26 +120,8 @@ pub enum Interrupt {
     DMA2_CHANNEL4 = 75,
     #[doc = "76 - DMA2_CHANNEL5"]
     DMA2_CHANNEL5 = 76,
-    #[doc = "77 - ETH"]
-    ETH = 77,
-    #[doc = "78 - ETH_WKUP"]
-    ETH_WKUP = 78,
-    #[doc = "79 - CAN2_TX"]
-    CAN2_TX = 79,
-    #[doc = "80 - CAN2_RX0"]
-    CAN2_RX0 = 80,
-    #[doc = "81 - CAN2_RX1"]
-    CAN2_RX1 = 81,
-    #[doc = "82 - CAN2_SCE"]
-    CAN2_SCE = 82,
     #[doc = "83 - OTG_FS"]
     OTG_FS = 83,
-    #[doc = "84 - USBHS_WKUP"]
-    USBHS_WKUP = 84,
-    #[doc = "85 - USBHS"]
-    USBHS = 85,
-    #[doc = "86 - DVP"]
-    DVP = 86,
     #[doc = "87 - USART6"]
     USART6 = 87,
     #[doc = "88 - USART7"]
@@ -244,16 +226,7 @@ mod _vectors {
         fn DMA2_CHANNEL3();
         fn DMA2_CHANNEL4();
         fn DMA2_CHANNEL5();
-        fn ETH();
-        fn ETH_WKUP();
-        fn CAN2_TX();
-        fn CAN2_RX0();
-        fn CAN2_RX1();
-        fn CAN2_SCE();
         fn OTG_FS();
-        fn USBHS_WKUP();
-        fn USBHS();
-        fn DVP();
         fn USART6();
         fn USART7();
         fn USART8();
@@ -374,18 +347,16 @@ mod _vectors {
         Vector {
             _handler: DMA2_CHANNEL5,
         },
-        Vector { _handler: ETH },
-        Vector { _handler: ETH_WKUP },
-        Vector { _handler: CAN2_TX },
-        Vector { _handler: CAN2_RX0 },
-        Vector { _handler: CAN2_RX1 },
-        Vector { _handler: CAN2_SCE },
+        Vector { _reserved: 0 },
+        Vector { _reserved: 0 },
+        Vector { _reserved: 0 },
+        Vector { _reserved: 0 },
+        Vector { _reserved: 0 },
+        Vector { _reserved: 0 },
         Vector { _handler: OTG_FS },
-        Vector {
-            _handler: USBHS_WKUP,
-        },
-        Vector { _handler: USBHS },
-        Vector { _handler: DVP },
+        Vector { _reserved: 0 },
+        Vector { _reserved: 0 },
+        Vector { _reserved: 0 },
         Vector { _handler: USART6 },
         Vector { _handler: USART7 },
         Vector { _handler: USART8 },

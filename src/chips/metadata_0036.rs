@@ -2760,14 +2760,6 @@ pub(crate) static INTERRUPTS: &[Interrupt] = &[
         number: 62,
     },
     Interrupt {
-        name: "BB",
-        number: 63,
-    },
-    Interrupt {
-        name: "LLE",
-        number: 64,
-    },
-    Interrupt {
         name: "TIM5",
         number: 65,
     },

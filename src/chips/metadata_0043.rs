@@ -2879,44 +2879,8 @@ pub(crate) static INTERRUPTS: &[Interrupt] = &[
         number: 76,
     },
     Interrupt {
-        name: "ETH",
-        number: 77,
-    },
-    Interrupt {
-        name: "ETH_WKUP",
-        number: 78,
-    },
-    Interrupt {
-        name: "CAN2_TX",
-        number: 79,
-    },
-    Interrupt {
-        name: "CAN2_RX0",
-        number: 80,
-    },
-    Interrupt {
-        name: "CAN2_RX1",
-        number: 81,
-    },
-    Interrupt {
-        name: "CAN2_SCE",
-        number: 82,
-    },
-    Interrupt {
         name: "OTG_FS",
         number: 83,
-    },
-    Interrupt {
-        name: "USBHS_WKUP",
-        number: 84,
-    },
-    Interrupt {
-        name: "USBHS",
-        number: 85,
-    },
-    Interrupt {
-        name: "DVP",
-        number: 86,
     },
     Interrupt {
         name: "USART6",

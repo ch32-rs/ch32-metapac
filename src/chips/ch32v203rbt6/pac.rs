@@ -94,10 +94,6 @@ pub enum Interrupt {
     ETH = 61,
     #[doc = "62 - ETH_WKUP"]
     ETH_WKUP = 62,
-    #[doc = "63 - BB"]
-    BB = 63,
-    #[doc = "64 - LLE"]
-    LLE = 64,
     #[doc = "65 - TIM5"]
     TIM5 = 65,
     #[doc = "66 - UART4"]
@@ -165,8 +161,6 @@ mod _vectors {
         fn USBFS_WKUP();
         fn ETH();
         fn ETH_WKUP();
-        fn BB();
-        fn LLE();
         fn TIM5();
         fn UART4();
         fn DMA1_CHANNEL8();
@@ -253,8 +247,8 @@ mod _vectors {
         },
         Vector { _handler: ETH },
         Vector { _handler: ETH_WKUP },
-        Vector { _handler: BB },
-        Vector { _handler: LLE },
+        Vector { _reserved: 0 },
+        Vector { _reserved: 0 },
         Vector { _handler: TIM5 },
         Vector { _handler: UART4 },
         Vector {
